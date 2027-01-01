@@ -44,6 +44,8 @@ jobs:
           mkdir -p /tmp/local_custom
           cp -a mod /tmp/local_custom/mod
           cp .github/workflows/sync.yml /tmp/local_custom/sync.yml
+          cp .github/workflows/deploy.yml /tmp/local_custom/deploy.yml
+          cp package.json /tmp/local_custom/package.json
 
       - name: 同步上游
         if: steps.upstream.outputs.changed == 'true'
@@ -58,7 +60,9 @@ jobs:
           cp -a /tmp/local_custom/mod mod
           mkdir -p .github/workflows
           cp /tmp/local_custom/sync.yml .github/workflows/sync.yml
-          git add mod .github/workflows/sync.yml
+          cp /tmp/local_custom/deploy.yml .github/workflows/deploy.yml
+          cp /tmp/local_custom/package.json package.json
+          git add mod .github/workflows/sync.yml .github/workflows/deploy.yml package.json
           git commit -m "Sync upstream (keep mod + sync.yml)" || true
           git push origin master --force-with-lease || true
 
