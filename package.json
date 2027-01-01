@@ -8,7 +8,8 @@
     "build": "echo 'No build step required for Workers runtime'",
     "setup": "node scripts/setup-kv.cjs",
     "deploy": "npx wrangler deploy",
-    "deploy:safe": "npm run setup && npm run deploy",
+    "mod:inject": "node mod/inject.mjs",
+    "deploy:safe": "npm run mod:inject && npm run setup && npm run deploy",
     "lint": "tsc --noEmit -p jsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest"
